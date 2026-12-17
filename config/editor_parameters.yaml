@@ -1,0 +1,22 @@
+editor:
+  map_path:
+    type: string
+    default_value: ''
+  semantic_map_path:
+    type: string
+    default_value: ''
+  output_directory:
+    type: string
+    default_value: ''
+  frame_id:
+    type: string
+    default_value: map
+  voxel_size:
+    type: double
+    default_value: 0.2
+  voxel_yaw_deg:
+    type: double
+    default_value: 0.0
+  landing_aware_floors:
+    type: bool
+    default_value: false

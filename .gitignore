@@ -1,0 +1,25 @@
+# Python and ROS build products
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+install/
+log/
+.venv/
+venv/
+
+# Local editor settings
+.vscode/
+.idea/
+.DS_Store
+
+# Local maps and generated output
+/maps/
+/output/
+*.npz
+*.pcd
+*.ply
