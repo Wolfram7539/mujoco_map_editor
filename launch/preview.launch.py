@@ -19,10 +19,21 @@ def start_viewer(context):
     return [ExecuteProcess(cmd=command, output='screen')]
 
 
+def default_scene_path(workspace):
+    """Prefer the default export, then an unambiguous relocated copy."""
+    maps = workspace / 'maps'
+    default = maps / 'mujoco_map' / 'scene.xml'
+    if default.is_file():
+        return default
+    candidates = sorted(path for path in maps.glob('*/scenes/mujoco_map/scene.xml')
+                        if path.is_file())
+    return candidates[0] if len(candidates) == 1 else default
+
+
 def generate_launch_description():
     venv = Path.cwd() / '.venv/bin/python'
     return LaunchDescription([
-        DeclareLaunchArgument('scene_path', default_value=str(Path.cwd()/'maps/mujoco_map/scene.xml'),
+        DeclareLaunchArgument('scene_path', default_value=str(default_scene_path(Path.cwd())),
                               description='Exported standalone scene.xml (not building.xml)'),
         DeclareLaunchArgument('python_executable', default_value=str(venv) if venv.is_file() else sys.executable,
                               description='Python interpreter with mujoco installed'),

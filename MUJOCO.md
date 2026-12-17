@@ -171,13 +171,13 @@ ros2 launch mujoco_map_editor preview.launch.py \
   scene_path:=/absolute/path/export/scene.xml
 ```
 
-エディタの標準出力先は、ワークスペースの `maps/mujoco_map/` です。標準保存先`maps/mujoco_map/scene.xml`の場合、ワークスペースのルートから引数なしで起動できます。
+エディタの標準出力先は、ワークスペースの `maps/mujoco_map/` です。標準保存先`maps/mujoco_map/scene.xml`の場合、ワークスペースのルートから引数なしで起動できます。標準ファイルがなく、`maps/<dataset>/scenes/mujoco_map/scene.xml` が1件だけ存在する場合も、そのシーンを既定値として使用します。候補が複数ある場合は `scene_path` を明示してください。
 マウスドラッグで回転、ホイールで拡大縮小できます。終了はウィンドウを閉じるかCtrl+Cです。
 `building.xml`はinclude用なので、ここでは`scene.xml`を指定してください。
 
 | launch引数 | 標準値 | 用途 |
 |---|---|---|
-| `scene_path` | カレントディレクトリの`maps/mujoco_map/scene.xml` | 表示するMJCF |
+| `scene_path` | カレントディレクトリの`maps/mujoco_map/scene.xml`（未存在時は上記の単一候補） | 表示するMJCF |
 | `python_executable` | カレントディレクトリの`.venv/bin/python`（なければROSのPython） | MuJoCo導入済みPython |
 | `show_ramps` | `false` | `true`でgroup 4の衝突用スロープも表示 |
 | `check_only` | `false` | `true`でウィンドウなしの読込検証だけを実行 |
